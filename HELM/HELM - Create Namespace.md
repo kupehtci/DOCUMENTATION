@@ -33,3 +33,5 @@ resource "helm_release" "velero" {
   create_namespace = true
 }
 ```
+
+Back to [[HELM]]

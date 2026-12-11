@@ -3,7 +3,7 @@
 The helm Chart.yaml file is a file containing relevant information about the Helm chart. 
 
 ```yaml
-apiVersion: The chart API version (required)
+apiVersion: # The chart API version (required)
 name: The name of the chart (required)
 version: A SemVer 2 version (required)
 kubeVersion: A SemVer range of compatible Kubernetes versions (optional)
@@ -35,4 +35,6 @@ annotations:
   example: A list of annotations keyed by name (optional).
 ```
 
-A version of this can be seen in [[Helm | Charts](https://helm.sh/docs/topics/charts/)
+Official reference: [Helm | Charts](https://helm.sh/docs/topics/charts/)
+
+Back to [[HELM]]
