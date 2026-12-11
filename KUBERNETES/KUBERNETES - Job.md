@@ -6,7 +6,7 @@ A Job in Kubernetes is a component that creates one or more Pods[^1] in order to
 
 It will continue to retry the execution of the Pods until get an specified number of completed executions. 
 
-Its also defined though a manifest: 
+Its also defined through a manifest: 
 
 ```yaml
 apiVersion: batch/v1

@@ -62,3 +62,5 @@ helm ls --all
 ### Take into account
 
 * if using <span style="color:purple;">helm 2</span>, the package manager must be initialized with `helm init` through Helm CLI. 
+
+Full Helm documentation: [[HELM]]
