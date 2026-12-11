@@ -75,6 +75,20 @@ services:
       - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
 ```
 
+The options are: 
+
+| Option            | Meaning                                                                   |
+| ----------------- | ------------------------------------------------------------------------- |
+| `rw`              | Read-write access. This is the default when you omit the option.          |
+| `ro` / `readonly` | Read-only access; the container cannot modify the host file or directory. |
+
+Also accept **consistency** options, that control how the host and container views the mounted files: 
+
+| Option       | Meaning                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `consistent` | Full consistency: host and container always see the same state.                                                                    |
+| `cached`     | The host view is authoritative; container reads may lag slightly, improving host-to-container performance.                         |
+| `delegated`  | The container view is authoritative; host visibility of container writes may lag slightly, improving container-write performance.  |
 
 ### tmpfs mount
 

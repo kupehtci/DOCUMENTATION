@@ -19,6 +19,8 @@ Docker container's have different networking modes:
 
 Docker provides an embedded DNS server capability for bridge network, that allows containers to resolve names for other containers automatically.
 
+See [[DOCKER - Container communication (Internal DNS)]] for how containers communicate using URLs and the internal DNS.
+
 
 
 

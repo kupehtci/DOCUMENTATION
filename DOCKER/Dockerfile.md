@@ -22,9 +22,9 @@ ENTRYPOINT command_in_image[options]
 CMD command_in_image[options]
 ```
 
-\* env is an environmental variable that can be use to set some configurations of the execution of the code inside the container. 
+`ENV`
 
-This are the most fundamental ones: 
+Environmental variable that can be use to set some configurations of the execution of the code inside the container. 
 
 ###### `FROM`
 
@@ -70,6 +70,15 @@ Allows to configure a container to run as an executable
 
 Creates a build-time variable. 
 
+`HEALTHCHECK`
+
+Defines a periodic health-check inside the container that checks if the container still running or its blocked. 
+
+Example: 
+```dockerfile
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -fsS http://localhost:3000/health || exit 1
+```
 
 ## Multi-Stage Build
 
