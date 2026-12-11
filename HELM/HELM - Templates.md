@@ -11,10 +11,7 @@ Everything between `{{ }}` is a template action. `{{-` and `-}}` trim the whites
 | Object | Content |
 | --- | --- |
 | `.Values` | Values ([[HELM - Values]]). |
-| `.Release.Name` | Release name. |
-| `.Release.Namespace` | Release namespace. |
-| `.Release.Revision` | Revision number. |
-| `.Release.IsInstall` / `.Release.IsUpgrade` | Type of operation. |
+| `.Release.*` | Data of the current release (see [The .Release object](#The%20.Release%20object)). |
 | `.Chart.Name` / `.Chart.Version` / `.Chart.AppVersion` | Data from [[HELM - Chart.yaml]]. |
 | `.Capabilities.KubeVersion` | Kubernetes version of the cluster. |
 | `.Capabilities.APIVersions.Has "batch/v1"` | Check if an API exists. |
@@ -22,6 +19,45 @@ Everything between `{{ }}` is a template action. `{{-` and `-}}` trim the whites
 | `.Template.Name` | Path of the current template. |
 
 `.` is the current scope. `$` always points to the root scope (useful inside `range` / `with`).
+
+### The .Release object
+
+`.Release` is a built-in object that describes the **current release**, the concrete installation of the chart ([[HELM - Releases]]). Helm fills it in on every install, upgrade and rollback. It is **not** defined in `values.yaml` and cannot be overridden with `--set`.
+
+| Field | Meaning |
+| --- | --- |
+| `.Release.Name` | Release name, the one passed in `helm install <name>`. |
+| `.Release.Namespace` | Namespace where the release is deployed (`-n`). A manifest can still set its own `metadata.namespace`. |
+| `.Release.IsInstall` | `true` if the current operation is an install. |
+| `.Release.IsUpgrade` | `true` if the current operation is an upgrade **or a rollback**. |
+| `.Release.Revision` | Revision number: `1` on install, increased on every upgrade and rollback. |
+| `.Release.Service` | Service rendering the template. In Helm 3 it is always `Helm`. |
+
+> `.Release.Time` only existed in Helm 2 (with Tiller). The Helm 3 documentation no longer lists it.
+
+Example with `helm install miweb ./web -n produccion`:
+
+```yaml
+metadata:
+  name: {{ .Release.Name }}-web            # miweb-web
+  namespace: {{ .Release.Namespace }}      # produccion
+  labels:
+    revision: "{{ .Release.Revision }}"    # 1
+    app.kubernetes.io/managed-by: {{ .Release.Service }}   # Helm
+{{- if .Release.IsInstall }}
+  annotations:
+    note: "first install"
+{{- end }}
+```
+
+That's why resources are usually named with `.Release.Name`. The same chart can then be installed several times in a cluster without name collisions:
+
+```bash
+helm install web-a ./web   # → web-a-web
+helm install web-b ./web   # → web-b-web
+```
+
+> Avoid putting `.Release.Revision` in pod template labels or annotations: every upgrade changes it and forces a rollout of the pods even if nothing else changed.
 
 ### Basic example
 
